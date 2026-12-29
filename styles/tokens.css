@@ -1,0 +1,115 @@
+/*
+ * Sentinel design tokens.
+ * Components use the role tokens below, never raw values.
+ *
+ * Breakpoints (media queries cannot read custom properties):
+ *   600px phone, 940px tablet, 1240px compact desktop
+ */
+:root {
+  color-scheme: light;
+
+  /* Primitives */
+  --enamel-50: #f3f5f0;
+  --enamel-100: #e9ece5;
+  --enamel-200: #dee2d9;
+  --enamel-300: #ccd2c6;
+  --enamel-400: #a9b1a3;
+  --graphite-500: #6d756a;
+  --graphite-600: #4b534a;
+  --graphite-800: #262b26;
+  --graphite-900: #171a17;
+  --obsidian: #0b0d0b;
+  --phosphor: #c9f655;
+  --phosphor-deep: #3c5a00;
+  --amber: #ffc247;
+  --amber-deep: #7a4700;
+  --orange: #ff8a33;
+  --orange-deep: #963700;
+  --red: #ff4d36;
+  --red-deep: #a81604;
+
+  /* Roles: page */
+  --surface: var(--enamel-200);
+  --surface-raised: var(--enamel-100);
+  --surface-field: var(--enamel-50);
+  --text: var(--obsidian);
+  --text-soft: var(--graphite-600);
+  --rule: var(--enamel-400);
+  --rule-soft: var(--enamel-300);
+  --rule-strong: var(--obsidian);
+  --focus: var(--obsidian);
+
+  /* Roles: instrument, the dark surfaces */
+  --instrument: var(--obsidian);
+  --instrument-raised: var(--graphite-900);
+  --instrument-text: #e8ece2;
+  --instrument-soft: #a0a89b;
+  --instrument-rule: #343a33;
+  --signal: var(--phosphor);
+  --on-signal: var(--obsidian);
+
+  /* Roles: risk. Amber and red mean risk and nothing else. */
+  --risk-none: var(--phosphor-deep);
+  --risk-low: var(--graphite-600);
+  --risk-medium: var(--amber-deep);
+  --risk-high: var(--orange-deep);
+  --risk-critical: var(--red-deep);
+
+  /* Type */
+  --font-display: var(--font-special-gothic), "Arial Narrow", Arial, sans-serif;
+  --font-text: var(--font-atkinson), system-ui, sans-serif;
+  --font-data: var(--font-martian), ui-monospace, Consolas, monospace;
+  --type-hero: 520 clamp(2.9rem, 5.55vw, 6.1rem) / 0.93 var(--font-display);
+  --type-title: 520 clamp(2.1rem, 3.5vw, 3.75rem) / 1 var(--font-display);
+  --type-heading: 540 clamp(1.45rem, 1.9vw, 1.85rem) / 1.12 var(--font-display);
+  --type-subheading: 600 1.0625rem / 1.3 var(--font-text);
+  --type-lead: 400 clamp(1.125rem, 1.32vw, 1.3125rem) / 1.45 var(--font-text);
+  --type-body: 400 1rem / 1.55 var(--font-text);
+  --type-small: 400 0.9375rem / 1.45 var(--font-text);
+  --type-data: 400 0.8125rem / 1.5 var(--font-data);
+  --type-label: 500 0.75rem / 1.35 var(--font-data);
+
+  /* Space, on a 4px base */
+  --s1: 0.25rem;
+  --s2: 0.5rem;
+  --s3: 0.75rem;
+  --s4: 1rem;
+  --s5: 1.5rem;
+  --s6: 2rem;
+  --s7: 3rem;
+  --s8: 4.5rem;
+  --s9: clamp(5rem, 9vw, 9rem);
+  --gutter: clamp(1.125rem, 3.1vw, 3.5rem);
+  --bar: 4rem;
+
+  /* Shape. The iris is the only round thing on the page. No shadows: depth comes from the surfaces. */
+  --radius: 2px;
+  --hairline: 1px;
+  --control: 3rem;
+
+  /* Motion */
+  --ease: cubic-bezier(0.2, 0, 0, 1);
+  --fast: 120ms;
+  --base: 240ms;
+  --slow: 480ms;
+  --reveal: 1100ms;
+}
+
+.instrument {
+  --surface: var(--instrument);
+  --surface-raised: var(--instrument-raised);
+  --surface-field: var(--instrument-raised);
+  --text: var(--instrument-text);
+  --text-soft: var(--instrument-soft);
+  --rule: #4c544a;
+  --rule-soft: var(--instrument-rule);
+  --rule-strong: var(--instrument-text);
+  --focus: var(--signal);
+  --risk-none: var(--phosphor);
+  --risk-low: var(--instrument-soft);
+  --risk-medium: var(--amber);
+  --risk-high: var(--orange);
+  --risk-critical: var(--red);
+  background: var(--surface);
+  color: var(--text);
+}

@@ -1,0 +1,1 @@
+Sentinel: a dial with the security scores of 1,000 popular MCP servers
