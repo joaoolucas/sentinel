@@ -1,0 +1,226 @@
+{
+  "repo": "github/github-mcp-server",
+  "commit": "abadc771cdadacb4de16dc59dd8faf748ee82ab6",
+  "truncated": false,
+  "scannedAt": "2026-12-29T19:10:22.752Z",
+  "isMcpServer": true,
+  "filesScanned": 478,
+  "score": {
+    "total": 92,
+    "grade": "A",
+    "categories": [
+      {
+        "category": "secrets",
+        "label": "Secrets",
+        "max": 30,
+        "score": 30
+      },
+      {
+        "category": "permissions",
+        "label": "Permissions",
+        "max": 25,
+        "score": 17
+      },
+      {
+        "category": "wallet",
+        "label": "Wallet access",
+        "max": 20,
+        "score": 20
+      },
+      {
+        "category": "dependencies",
+        "label": "Dependencies",
+        "max": 25,
+        "score": 25
+      }
+    ]
+  },
+  "capabilities": [
+    {
+      "id": "shell",
+      "label": "Run shell commands",
+      "count": 4,
+      "sites": [
+        {
+          "file": "cmd/mcpcurl/main.go",
+          "line": 388,
+          "evidence": "cmd := exec.Command(cmdParts[0], cmdParts[1:]...) //nolint:gosec //mcpcurl is a test command that needs to execute arbitrary shell commands"
+        },
+        {
+          "file": "internal/oauth/env.go",
+          "line": 30,
+          "evidence": "cmd = exec.Command(\"xdg-open\", url)"
+        },
+        {
+          "file": "internal/oauth/env.go",
+          "line": 32,
+          "evidence": "cmd = exec.Command(\"open\", url)"
+        },
+        {
+          "file": "internal/oauth/env.go",
+          "line": 34,
+          "evidence": "cmd = exec.Command(\"rundll32\", \"url.dll,FileProtocolHandler\", url)"
+        }
+      ]
+    },
+    {
+      "id": "fs-read",
+      "label": "Read files",
+      "count": 7,
+      "sites": [
+        {
+          "file": "cmd/github-mcp-server/feature_flag_docs.go",
+          "line": 130,
+          "evidence": "content, err := os.ReadFile(path) //#nosec G304"
+        },
+        {
+          "file": "cmd/github-mcp-server/generate_docs.go",
+          "line": 86,
+          "evidence": "content, err := os.ReadFile(readmePath)"
+        },
+        {
+          "file": "cmd/github-mcp-server/generate_docs.go",
+          "line": 139,
+          "evidence": "content, err := os.ReadFile(docsPath) //#nosec G304"
+        },
+        {
+          "file": "cmd/github-mcp-server/generate_docs.go",
+          "line": 473,
+          "evidence": "content, err := os.ReadFile(docsPath) //#nosec G304"
+        },
+        {
+          "file": "cmd/github-mcp-server/main.go",
+          "line": 363,
+          "evidence": "data, err := os.ReadFile(path) //#nosec G304 -- operator-supplied path to their own key"
+        }
+      ]
+    },
+    {
+      "id": "fs-write",
+      "label": "Write or delete files",
+      "count": 6,
+      "sites": [
+        {
+          "file": "cmd/github-mcp-server/feature_flag_docs.go",
+          "line": 138,
+          "evidence": "return os.WriteFile(path, []byte(updated), 0600) //#nosec G306"
+        },
+        {
+          "file": "cmd/github-mcp-server/generate_docs.go",
+          "line": 109,
+          "evidence": "err = os.WriteFile(readmePath, []byte(updatedContent), 0600)"
+        },
+        {
+          "file": "cmd/github-mcp-server/generate_docs.go",
+          "line": 159,
+          "evidence": "return os.WriteFile(docsPath, []byte(updatedContent), 0600) //#nosec G306"
+        },
+        {
+          "file": "cmd/github-mcp-server/generate_docs.go",
+          "line": 488,
+          "evidence": "err = os.WriteFile(docsPath, []byte(updatedContent), 0600)"
+        },
+        {
+          "file": "internal/toolsnaps/toolsnaps.go",
+          "line": 84,
+          "evidence": "if err := os.WriteFile(snapPath, sortedJSON, 0600); err != nil {"
+        }
+      ]
+    },
+    {
+      "id": "network",
+      "label": "Make network requests",
+      "count": 4,
+      "sites": [
+        {
+          "file": "internal/githubapp/githubapp.go",
+          "line": 139,
+          "evidence": "req, err := http.NewRequestWithContext(ctx, http.MethodPost, endpoint, nil)"
+        },
+        {
+          "file": "pkg/github/actions.go",
+          "line": 167,
+          "evidence": "httpResp, err := http.Get(logURL) //nolint:gosec"
+        },
+        {
+          "file": "pkg/github/files_extension.go",
+          "line": 124,
+          "evidence": "request, err := http.NewRequestWithContext(ctx, http.MethodGet, target.String(), nil)"
+        },
+        {
+          "file": "pkg/scopes/fetcher.go",
+          "line": 77,
+          "evidence": "req, err := http.NewRequestWithContext(ctx, http.MethodHead, endpoint, nil)"
+        }
+      ]
+    },
+    {
+      "id": "listen",
+      "label": "Accept network connections",
+      "count": 1,
+      "sites": [
+        {
+          "file": "pkg/http/server.go",
+          "line": 263,
+          "evidence": "if err := httpSvr.ListenAndServe(); err != nil && err != http.ErrServerClosed {"
+        }
+      ]
+    }
+  ],
+  "envVars": [],
+  "findings": [
+    {
+      "rule": "bind-all",
+      "category": "permissions",
+      "severity": "medium",
+      "title": "Listens on every network interface",
+      "detail": "Other machines on the network can reach the server, not only the local agent.",
+      "fix": "Bind to 127.0.0.1 by default and require authentication before exposing it.",
+      "sites": [
+        {
+          "file": "internal/oauth/callback.go",
+          "line": 48,
+          "evidence": "host = \"0.0.0.0\""
+        }
+      ],
+      "count": 1
+    },
+    {
+      "rule": "broad-access",
+      "category": "permissions",
+      "severity": "low",
+      "title": "Shell, file and network access combined",
+      "detail": "Together these let a hijacked agent read local data and send it elsewhere.",
+      "fix": "Put shell and write tools behind an opt-in flag, or run the server in a container.",
+      "count": 4,
+      "sites": [
+        {
+          "file": "cmd/mcpcurl/main.go",
+          "line": 388,
+          "evidence": "cmd := exec.Command(cmdParts[0], cmdParts[1:]...) //nolint:gosec //mcpcurl is a test command that needs to execute arbitrary shell commands"
+        },
+        {
+          "file": "internal/oauth/env.go",
+          "line": 30,
+          "evidence": "cmd = exec.Command(\"xdg-open\", url)"
+        },
+        {
+          "file": "internal/oauth/env.go",
+          "line": 32,
+          "evidence": "cmd = exec.Command(\"open\", url)"
+        },
+        {
+          "file": "internal/oauth/env.go",
+          "line": 34,
+          "evidence": "cmd = exec.Command(\"rundll32\", \"url.dll,FileProtocolHandler\", url)"
+        }
+      ]
+    }
+  ],
+  "dependencies": {
+    "direct": 31,
+    "checked": 31,
+    "available": true,
+    "vulnerable": []
+  }
+}
